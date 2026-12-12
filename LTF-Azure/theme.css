@@ -1322,3 +1322,123 @@ progress { accent-color: var(--az-blue); }
 @media (min-width: 900px) and (prefers-reduced-motion: reduce) {
     :is(.layout-desktop,body:has(.layout-desktop)) header.MuiAppBar-root > .MuiToolbar-root:first-child:not(.dashboard-appBar) :is(a,button).MuiButtonBase-root { transition: none !important; }
 }
+
+:root {
+    --skip-hide-duration: 4s;
+    --skip-btn-transition-speed: var(--az-transition-speed, 0.18s);
+    --skip-btn-ease-out: ease-in-out;
+    --skip-btn-bottom: 9em;
+    --skip-btn-right: 3em;
+    --skip-btn-bg: var(--az-raised);
+    --skip-btn-text-color: var(--az-text);
+    --skip-btn-bg-hover: var(--az-hover);
+    --skip-btn-text-color-hover: #ffffff;
+    --skip-btn-accent: var(--az-blue);
+    --skip-btn-ring-shadow: 0 0 0 0.125em var(--skip-btn-accent);
+}
+
+.skip-button-container {
+    bottom: var(--skip-btn-bottom) !important;
+}
+
+.skip-button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    flex-direction: row-reverse;
+    gap: 0;
+    margin-inline-start: auto;
+    margin-inline-end: var(--skip-btn-right);
+    padding: 0.75em 2.125em 0.75em 1.75em;
+    background-color: var(--skip-btn-bg) !important;
+    border: 0 !important;
+    border-radius: var(--az-radius) !important;
+    color: var(--skip-btn-text-color) !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+    transition-property: background-color, color, opacity !important;
+    transition-duration: var(--skip-btn-transition-speed) !important;
+    transition-timing-function: var(--skip-btn-ease-out) !important;
+}
+
+.skip-button::before {
+    content: "" !important;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--skip-btn-accent) !important;
+    opacity: 0.3;
+    transform-origin: left;
+    animation: skipButtonLoading var(--skip-hide-duration) linear forwards !important;
+}
+
+.skip-button::after {
+    content: none !important;
+    animation: none !important;
+}
+
+[dir=rtl] .skip-button::before {
+    transform-origin: right;
+}
+
+@keyframes skipButtonLoading {
+    from {
+        transform: scaleX(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skip-button::before {
+        content: none !important;
+    }
+}
+
+.skip-button > .material-icons {
+    margin-inline-end: 0.5em;
+}
+
+.skip-button.no-transition {
+    transition: none !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .skip-button:hover {
+        background-color: var(--skip-btn-bg-hover) !important;
+        border: 0 !important;
+        color: var(--skip-btn-text-color-hover) !important;
+        box-shadow: none !important;
+    }
+}
+
+.skip-button:active {
+    background-color: var(--skip-btn-bg-hover) !important;
+    border: 0 !important;
+    color: var(--skip-btn-text-color-hover) !important;
+    transform: none !important;
+}
+
+.skip-button:focus-visible {
+    outline: 2px solid transparent !important;
+    box-shadow: var(--skip-btn-ring-shadow) !important;
+}
+
+.skip-button.show-focus:focus {
+    background-color: var(--skip-btn-bg-hover) !important;
+    color: var(--skip-btn-text-color-hover) !important;
+}
+
+.skip-button.skip-button-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.layout-mobile .skip-button-container {
+    --skip-btn-bottom: 5em;
+    --skip-btn-right: 2em;
+}
+
+.layout-mobile .skip-button {
+    min-height: 2.75em;
+    padding: 0.625em 1.5em 0.625em 1.25em;
+    font-size: 0.9em;
+}

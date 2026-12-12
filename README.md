@@ -4,9 +4,9 @@ Custom CSS themes for the Jellyfin web client. No plugins, no JavaScript, no ext
 
 ## Themes
 
-### LTF Azure 1.6.0
+### LTF Azure 1.7.0
 
-Dark, blue-accent theme: opaque surfaces, compact detail page, episode grid, uniform hover states, restyled navbar.
+Dark, blue-accent theme: opaque surfaces, compact detail page, episode grid, uniform hover states, restyled navbar, styled Intro Skipper button.
 Target: **Jellyfin Web 12.4**.
 
 ## Install
@@ -26,7 +26,7 @@ Uninstall: empty the Custom CSS field and save.
 `@main` always serves the newest commit. To freeze what you installed, use the tag:
 
 ```css
-@import url("https://cdn.jsdelivr.net/gh/LatinoF/LTF-Jellyfin-Themes@v1.6.0/LTF-Azure/theme.css");
+@import url("https://cdn.jsdelivr.net/gh/LatinoF/LTF-Jellyfin-Themes@v1.7.0/LTF-Azure/theme.css");
 ```
 
 ## Updating
@@ -64,7 +64,7 @@ Themes are built against a specific Jellyfin Web release. Jellyfin's DOM changes
 
 | Folder | Theme | Version |
 |---|---|---|
-| `LTF-Azure/` | LTF Azure | 1.6.0 |
+| `LTF-Azure/` | LTF Azure | 1.7.0 |
 
 ## License
 

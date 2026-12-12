@@ -1,3 +1,8 @@
+## v1.7.0 - 2026-12-12
+- **Type:** minor
+- **Description:** Intro Skipper skip button styled to the theme: neutral surface, no border, blue loading wash, no motion.
+- **Notes:** Styles are now part of theme.css, so the separate intro-skipper CSS is no longer required.
+
 ## v1.6.0 - 2026-12-11
 - **Type:** minor
 - **Description:** Desktop navbar redesigned with uniform spacing and hover, avatar inset and navigation tokens.
