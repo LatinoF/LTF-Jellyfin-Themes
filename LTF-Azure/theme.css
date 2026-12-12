@@ -1,0 +1,1324 @@
+:root, :root[data-theme] {
+    --az-blue: #5794ff;
+    --az-blue-hover: #5594ff;
+    --az-blue-text: #91bbff;
+    --az-bg: #111318;
+    --az-panel: #191b20;
+    --az-raised: #24262c;
+    --az-active-bg: #5794ff26;
+    --az-accent-dark: #2563eb;
+    --az-line: #ffffff19;
+    --az-text: #f0f1f3;
+    --az-muted: #b7bbc4;
+    --az-radius: 9px;
+    --az-menu-radius: 10px;
+    --az-action: 28px;
+    --az-action-icon: 17px;
+    --az-action-gap: 5px;
+    --az-play: 42px;
+    --az-episode-width: 220px;
+    --az-episode-gap: 16px;
+    --az-track-width: 540px;
+    --az-track-label-width: 88px;
+    --az-detail-top: 72px;
+    --az-hover: #414b5b;
+    --az-hover-active-text: #c3dcff;
+    --az-play-bg: #244eaa;
+    --az-play-hover: #326ed1;
+    --az-hover-text: #ffffff;
+    --az-primary-hover: var(--az-play-hover);
+    --az-transition: 180ms ease-in-out;
+    --az-nav-inset: clamp(16px, 2vw, 36px);
+    --az-nav-control: 38px;
+    --az-nav-gap: 6px;
+    --az-nav-padding: 12px;
+    --az-nav-icon: 20px;
+    --az-nav-avatar: 30px;
+    --az-poster-width: clamp(220px, 22vw, 420px);
+    --jf-palette-primary-main: var(--az-blue);
+    --jf-palette-primary-mainChannel: 87 148 255;
+    --jf-palette-primary-light: var(--az-blue-text);
+    --jf-palette-primary-dark: #2464cd;
+    --jf-palette-primary-contrastText: #fff;
+    --jf-palette-secondary-main: var(--az-blue);
+    --jf-palette-secondary-mainChannel: 87 148 255;
+    --jf-palette-secondary-light: var(--az-blue-text);
+    --jf-palette-secondary-dark: #2464cd;
+    --jf-palette-secondary-contrastText: #fff;
+    --jf-palette-background-default: var(--az-bg);
+    --jf-palette-background-paper: var(--az-panel);
+    --jf-palette-text-primary: var(--az-text);
+    --jf-palette-text-secondary: var(--az-muted);
+    --jf-palette-divider: var(--az-line);
+    --jf-palette-Button-inheritContainedBg: var(--az-raised);
+    --jf-palette-Button-inheritContainedHoverBg: var(--az-hover);
+    --jf-palette-action-hover: var(--az-hover);
+    --jf-palette-action-hoverOpacity: .10;
+}
+
+:is(.layout-desktop,.layout-mobile) .card:not(.personCard) :is(.cardScalable,.cardContent,.cardImageContainer,.cardPadder,.cardOverlayContainer) {
+    border-radius: var(--az-radius);
+}
+:is(.layout-desktop,.layout-mobile) .card:not(.personCard) .cardScalable { overflow: hidden; }
+:is(.layout-desktop,.layout-mobile) .cardText-first { font-weight: 550; }
+:is(.layout-desktop,.layout-mobile) :is(.sectionTitle,.sectionTitleText) {
+    font-weight: 650;
+    letter-spacing: -.025em;
+}
+:is(.layout-desktop,.layout-mobile) :is(.navMenuOption-selected,.MuiDrawer-paper .Mui-selected) {
+    color: var(--az-blue-text);
+    background-color: #5794ff1a;
+}
+:is(.layout-desktop,.layout-mobile) .MuiDrawer-paper .Mui-selected .MuiListItemIcon-root { color: inherit; }
+:is(.layout-desktop,.layout-mobile) :is(.MuiTab-root.Mui-selected,.emby-tab-button-active) { color: var(--az-blue-text); }
+:is(.layout-desktop,.layout-mobile) .MuiTabs-indicator { background-color: var(--az-blue); }
+:is(.layout-desktop,.layout-mobile) .itemProgressBarForeground { background-color: var(--az-blue) !important; }
+progress { accent-color: var(--az-blue); }
+
+.layout-desktop .card:not(.personCard) .cardScalable {
+    position: relative;
+}
+.layout-desktop .card:not(.personCard) .cardScalable .cardOverlayContainer {
+    position: absolute;
+    inset: 0;
+}
+.layout-desktop .card:not(.personCard) .cardScalable :is(div,span).cardOverlayButton-br {
+    position: absolute !important;
+    inset: auto 8px 8px !important;
+    width: auto !important;
+    max-width: 180px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    box-sizing: border-box;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+.layout-desktop .card:not(.personCard) button.cardOverlayButton:not(.cardOverlayButton-centered,.cardOverlayFab-primary) {
+    box-sizing: border-box !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 1 var(--az-action) !important;
+    width: var(--az-action) !important;
+    min-width: 0 !important;
+    max-width: var(--az-action) !important;
+    height: var(--az-action) !important;
+    min-height: var(--az-action) !important;
+    max-height: var(--az-action) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: var(--az-action-icon) !important;
+    line-height: 1 !important;
+    border: 0 !important;
+    border-radius: 6px !important;
+    background: var(--az-panel) !important;
+    box-shadow: none !important;
+}
+
+.layout-desktop .card:not(.personCard) .cardScalable :is(div,span).cardOverlayButton-br > button.cardOverlayButton {
+    position: relative !important;
+    inset: auto !important;
+    translate: none !important;
+    transform: none !important;
+    margin: 0 !important;
+    border: 0 !important;
+}
+
+.layout-desktop .card:not(.personCard) button.cardOverlayButton-br {
+    inset-inline-end: 8px;
+    inset-inline-start: auto;
+    bottom: 8px;
+}
+.layout-desktop .card:not(.personCard) .cardOverlayButton :is(.material-icons,.material-symbols-rounded,.MuiSvgIcon-root,.cardOverlayButtonIcon,svg) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--az-action-icon) !important;
+    height: var(--az-action-icon) !important;
+    font-size: var(--az-action-icon) !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    flex-shrink: 0;
+}
+.layout-desktop .card:not(.personCard) .cardScalable button:is(.cardOverlayButton-centered,.cardOverlayFab-primary) {
+    position: absolute !important;
+    inset: 50% auto auto 50% !important;
+    box-sizing: border-box !important;
+    width: var(--az-play) !important;
+    height: var(--az-play) !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    max-height: none !important;
+    display: inline-flex;
+    flex: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    translate: none !important;
+    scale: none !important;
+    transform: translate(-50%, -50%) !important;
+    justify-content: center !important;
+    align-items: center !important;
+    line-height: 1 !important;
+    border: 0 !important;
+    border-radius: var(--az-radius) !important;
+    background: var(--az-panel) !important;
+    color: #fff !important;
+    box-shadow: none !important;
+    z-index: 2;
+}
+.layout-desktop .card:not(.personCard) .cardScalable button:is(.cardOverlayButton-centered,.cardOverlayFab-primary) :is(.material-icons,.material-symbols-rounded,.MuiSvgIcon-root,.cardOverlayButtonIcon,svg) {
+    width: 23px !important;
+    height: 23px !important;
+    font-size: 23px !important;
+    color: inherit !important;
+}
+.layout-desktop .card:not(.personCard) .cardScalable button:is(.cardOverlayButton-centered,.cardOverlayFab-primary):is(:hover,:focus-visible):not(:disabled) {
+    background-color: var(--az-play-hover) !important;
+    color: #fff !important;
+    transform: translate(-50%, -50%) !important;
+}
+.layout-desktop .card:not(.personCard) .cardScalable :is(div,span).cardOverlayButton-br > button.cardOverlayButton:is(:hover,:focus-visible):not(:disabled) {
+    background-color: var(--az-hover) !important;
+    color: #fff !important;
+}
+
+.layout-desktop .card:not(.personCard) .cardScalable .cardOverlayContainer {
+    overflow: visible !important;
+}
+.layout-desktop .card:not(.personCard) .cardScalable :is(div,span).cardOverlayButton-br {
+    inset: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    margin: 0 !important;
+    display: block !important;
+    pointer-events: none !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+.layout-desktop .card:not(.personCard) .cardScalable :is(div,span).cardOverlayButton-br > button.cardOverlayButton {
+    position: absolute !important;
+    inset: auto !important;
+    pointer-events: auto !important;
+}
+
+.layout-desktop .card:not(.personCard) .cardScalable :is(div,span).cardOverlayButton-br > button.cardOverlayButton {
+    right: 8px !important;
+    bottom: 8px !important;
+}
+
+.layout-desktop .card:not(.personCard) .cardScalable :is(div,span).cardOverlayButton-br > button.cardOverlayButton:is([is="emby-ratingbutton"],[data-isfavorite],.ratingbutton-isfavorite,.ratingbutton-withrating) {
+    top: 8px !important;
+    left: 8px !important;
+    right: auto !important;
+    bottom: auto !important;
+}
+
+.layout-desktop .card:not(.personCard) .cardScalable :is(div,span).cardOverlayButton-br > button.cardOverlayButton:is([is="emby-playstatebutton"],[data-played],.playstatebutton-played) {
+    left: 8px !important;
+    bottom: 8px !important;
+    top: auto !important;
+    right: auto !important;
+}
+
+.layout-desktop .card:not(.personCard) .cardScalable :is(div,span).cardOverlayButton-br > button.cardOverlayButton[data-action="menu"],
+.layout-desktop .card:not(.personCard) button.cardOverlayButton-br {
+    right: 8px !important;
+    bottom: 8px !important;
+    top: auto !important;
+    left: auto !important;
+    inset-inline-end: 8px !important;
+    inset-inline-start: auto !important;
+}
+
+.layout-desktop .card:not(.personCard) .cardScalable :is(div,span).cardOverlayButton-br > button.cardOverlayButton:is([data-action="play"],[data-action="resume"]),
+.layout-desktop .card:not(.personCard) .cardScalable button:is(.cardOverlayButton-centered,.cardOverlayFab-primary) {
+    inset: 50% auto auto 50% !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    max-height: none !important;
+    border-radius: 10px !important;
+    transform: translate(-50%, -50%) !important;
+    color: #fff !important;
+    z-index: 2;
+}
+.layout-desktop .card:not(.personCard) .cardScalable :is(div,span).cardOverlayButton-br > button.cardOverlayButton:is([data-action="play"],[data-action="resume"]) :is(.material-icons,.MuiSvgIcon-root,svg),
+.layout-desktop .card:not(.personCard) .cardScalable button:is(.cardOverlayButton-centered,.cardOverlayFab-primary) :is(.material-icons,.MuiSvgIcon-root,svg) {
+    width: 23px !important;
+    height: 23px !important;
+    font-size: 23px !important;
+}
+
+:is(.layout-desktop,.layout-mobile) .card:not(.personCard) .cardIndicators {
+    position: absolute !important;
+    top: 8px !important;
+    right: 8px !important;
+    left: auto !important;
+    bottom: auto !important;
+    width: max-content !important;
+    max-width: calc(100% - 16px) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 4px !important;
+    z-index: 2;
+}
+:is(.layout-desktop,.layout-mobile) .card:not(.personCard) .cardIndicators :is(.playedIndicator,.countIndicator) {
+    box-sizing: border-box !important;
+    flex: 0 0 auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 24px !important;
+    min-height: 24px !important;
+    min-width: 24px !important;
+    max-width: none !important;
+    border-radius: 6px !important;
+    line-height: 1 !important;
+    font-size: 12px !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+}
+:is(.layout-desktop,.layout-mobile) .card:not(.personCard) .cardIndicators .playedIndicator {
+    width: 24px !important;
+    padding: 0 !important;
+}
+:is(.layout-desktop,.layout-mobile) .card:not(.personCard) .cardIndicators .countIndicator {
+    width: max-content !important;
+    padding-inline: 6px !important;
+    white-space: nowrap !important;
+    font-variant-numeric: tabular-nums;
+}
+:is(.layout-desktop,.layout-mobile) .card:not(.personCard) .cardIndicators .playedIndicator .indicatorIcon {
+    font-size: 16px !important;
+}
+
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(.tagline,.endsAt,.originalTitle) { display: none !important; }
+
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer):has(> .listItem[data-type="Episode"]):not(:has(> .listItem:not([data-type="Episode"]))) {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill,minmax(min(100%,var(--az-episode-width)),1fr));
+    gap: var(--az-episode-gap) !important;
+    align-items: stretch;
+    padding-block: 4px 12px;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer):has(> .listItem[data-type="Episode"]):not(:has(> .listItem:not([data-type="Episode"]))) > .listItem[data-type="Episode"] {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    box-sizing: border-box;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 1px solid var(--az-line) !important;
+    border-radius: var(--az-radius);
+    overflow: hidden;
+    background: var(--az-panel) !important;
+    box-shadow: none !important;
+    gap: 0;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] > .listItem-content {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    width: 100%; min-width: 0;
+    flex: 1 1 auto;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 0;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] .listItemImage {
+    position: relative;
+    box-sizing: border-box;
+    width: 100% !important; min-width: 0 !important;
+    height: auto !important; min-height: 0 !important;
+    aspect-ratio: 16 / 9;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] .listItemBody {
+    min-width: 0;
+    width: auto !important;
+    box-sizing: border-box;
+    padding: 9px 0 0 !important;
+    margin: 0;
+    flex: 0 0 auto;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] .listItemBodyText {
+    font-size: .88rem;
+    line-height: 1.4 !important;
+    padding: 0;
+    margin: 0;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] .listItemBodyText:first-child {
+    font-size: .95rem;
+    font-weight: 600;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] :is(.listItem-overview,.listItem-bottomoverview,.listItem-indexnumberleft) { display: none !important; }
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] .listItemMediaInfo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px 7px;
+    min-width: 0;
+    font-size: .82rem;
+    line-height: 1.4;
+    margin: 3px 0 0;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] .listViewUserDataButtons {
+    position: static !important;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    align-self: stretch;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    gap: var(--az-action-gap) !important;
+    margin: 4px 0 0 !important;
+    padding: 0 !important;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] .listViewUserDataButtons:empty { display: none; }
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] .listViewUserDataButtons .listItemButton {
+    box-sizing: border-box !important;
+    flex: 0 0 var(--az-action) !important;
+    width: var(--az-action) !important; height: var(--az-action) !important;
+    min-width: var(--az-action) !important; min-height: var(--az-action) !important;
+    max-width: var(--az-action) !important; max-height: var(--az-action) !important;
+    display: inline-flex;
+    align-items: center; justify-content: center;
+    padding: 0 !important; margin: 0 !important;
+    border: 0 !important;
+    border-radius: 6px !important;
+    font-size: var(--az-action-icon) !important;
+    line-height: 1 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] .listViewUserDataButtons .listItemButton :is(.material-icons,.material-symbols-rounded,svg) {
+    width: var(--az-action-icon) !important;
+    height: var(--az-action-icon) !important;
+    font-size: var(--az-action-icon) !important;
+    line-height: 1 !important;
+    padding: 0 !important; margin: 0 !important;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] .listViewUserDataButtons .listItemButton:hover { background-color: var(--az-hover) !important; }
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] .listItemImageButton {
+    box-sizing: border-box !important;
+    width: var(--az-play) !important; height: var(--az-play) !important;
+    min-width: 0 !important; min-height: 0 !important;
+    max-width: var(--az-play) !important; max-height: var(--az-play) !important;
+    display: flex;
+    align-items: center; justify-content: center;
+    margin: auto !important; padding: 0 !important;
+    background-color: var(--az-play-bg) !important;
+    border: 0 !important; border-radius: var(--az-radius) !important;
+    color: #fff;
+    font-size: 22px !important;
+    line-height: 1 !important;
+    transform: none !important;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] .listItemImageButton-icon {
+    width: 22px !important; height: 22px !important;
+    font-size: 22px !important; line-height: 1 !important;
+    padding: 0 !important; margin: 0 !important;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] .listItemImageButton:hover { background-color: var(--az-play-hover) !important; }
+@media (hover:hover) and (pointer:fine) {
+    .layout-desktop #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] .listItemImageButton {
+        opacity: 0;
+        transition: opacity var(--az-transition);
+    }
+    .layout-desktop #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"]:is(:hover,:focus-within) .listItemImageButton { opacity: 1; }
+}
+
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: var(--az-track-width) !important;
+    min-width: 0 !important;
+    align-self: flex-start;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections .selectContainer {
+    position: relative !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+    margin-block: 6px !important;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections .selectContainer:not(.hide):not([hidden]) {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 12px !important;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections .selectContainer > .selectLabel {
+    flex: 0 0 var(--az-track-label-width) !important;
+    width: var(--az-track-label-width) !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.35 !important;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections select.emby-select {
+    box-sizing: border-box !important;
+    flex: 1 1 0% !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 36px;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 8px 11px !important;
+    padding-inline-end: 36px !important;
+    font-size: .9rem !important;
+    line-height: 1.35 !important;
+    text-overflow: ellipsis;
+    appearance: none !important;
+    border: 1px solid var(--az-line) !important;
+    border-radius: 7px !important;
+    background: var(--az-panel) !important;
+    color: var(--az-text);
+    transform: none !important;
+    transition: background-color var(--az-transition), color var(--az-transition), border-color var(--az-transition) !important;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections select.emby-select:focus { border-color: var(--az-blue) !important; }
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections select.emby-select:hover:not(:disabled) {
+    background-color: var(--az-hover) !important;
+    color: var(--az-hover-text) !important;
+}
+
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections .selectContainer > .selectArrowContainer {
+    position: absolute !important;
+    inset: 0 !important;
+    inset-inline-start: auto !important;
+    inset-inline-end: 9px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 20px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    pointer-events: none !important;
+    color: var(--az-muted);
+    transition: color var(--az-transition) !important;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections .selectContainer .selectArrowContainer .selectArrow {
+    display: block !important;
+    width: 18px !important;
+    height: 18px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 18px !important;
+    line-height: 18px !important;
+    transform: none !important;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections select.emby-select:is(:hover,:focus) ~ .selectArrowContainer { color: var(--az-hover-text); }
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections select.emby-select[disabled] ~ .selectArrowContainer { display: none !important; }
+@media (max-width: 600px) {
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections { --az-track-label-width: 76px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections .selectArrowContainer { transition: none !important; }
+}
+
+:is(.layout-desktop,.layout-mobile,body:has(.layout-desktop,.layout-mobile)) :is(.MuiMenu-paper,.actionSheet:not(.actionsheet-fullscreen)) {
+    background-color: var(--az-panel) !important;
+    background-image: none !important;
+    color: var(--az-text);
+    border: 1px solid var(--az-line) !important;
+    border-radius: var(--az-menu-radius) !important;
+    box-shadow: 0 8px 28px #0006;
+    box-sizing: border-box;
+}
+:is(.layout-desktop,.layout-mobile,body:has(.layout-desktop,.layout-mobile)) :is(.MuiMenu-list,.actionSheet:not(.actionsheet-fullscreen) .actionSheetContent) {
+    padding: 5px !important;
+    box-sizing: border-box;
+}
+:is(.layout-desktop,.layout-mobile,body:has(.layout-desktop,.layout-mobile)) :is(.MuiMenu-paper .MuiMenuItem-root,.actionSheet:not(.actionsheet-fullscreen) .actionSheetMenuItem) {
+    box-sizing: border-box !important;
+    min-height: 34px !important;
+    height: auto !important;
+    padding: 6px 9px !important;
+    margin: 1px 0 !important;
+    border-radius: 6px !important;
+    font-size: .875rem !important;
+    line-height: 1.35 !important;
+    gap: 9px;
+    color: inherit;
+}
+:is(.layout-desktop,.layout-mobile,body:has(.layout-desktop,.layout-mobile)) :is(.MuiMenu-paper .MuiMenuItem-root,.actionSheet:not(.actionsheet-fullscreen) .actionSheetMenuItem):is(:hover,:focus-visible,.Mui-focusVisible) {
+    background-color: var(--az-hover) !important;
+}
+:is(.layout-desktop,.layout-mobile,body:has(.layout-desktop,.layout-mobile)) :is(.MuiMenu-paper .MuiListItemIcon-root,.actionSheet:not(.actionsheet-fullscreen) .actionsheetMenuItemIcon) {
+    box-sizing: border-box;
+    width: 18px !important; min-width: 18px !important;
+    height: 18px !important;
+    flex: 0 0 18px;
+    font-size: 18px !important;
+    line-height: 1 !important;
+    margin: 0 !important; padding: 0 !important;
+    color: var(--az-muted);
+}
+:is(.layout-desktop,.layout-mobile,body:has(.layout-desktop,.layout-mobile)) :is(.MuiMenu-paper .MuiListItemIcon-root svg,.actionSheet:not(.actionsheet-fullscreen) .actionsheetMenuItemIcon svg) { width: 18px; height: 18px; font-size: 18px; }
+:is(.layout-desktop,.layout-mobile,body:has(.layout-desktop,.layout-mobile)) :is(.MuiMenu-paper .MuiTypography-root,.actionSheet:not(.actionsheet-fullscreen) .actionSheetItemText) { font-size: inherit; line-height: inherit; }
+:is(.layout-desktop,.layout-mobile,body:has(.layout-desktop,.layout-mobile)) .actionSheet:not(.actionsheet-fullscreen) .actionsheetListItemBody { min-width: 0; padding: 0 !important; }
+:is(.layout-desktop,.layout-mobile,body:has(.layout-desktop,.layout-mobile)) :is(.MuiMenu-paper .MuiDivider-root,.actionSheet:not(.actionsheet-fullscreen) .actionsheetDivider) { margin: 4px 3px; border-color: var(--az-line); }
+:is(.layout-desktop,.layout-mobile,body:has(.layout-desktop,.layout-mobile)) .actionSheet:not(.actionsheet-fullscreen) .actionsheetDivider { background-color: var(--az-line); height: 1px; }
+
+@media (max-width: 600px) {
+    :root, :root[data-theme] { --az-episode-width: 180px; --az-episode-gap: 14px; --az-action: 34px; --az-action-icon: 19px; }
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections select.emby-select { font-size: 16px !important; }
+}
+@media (pointer: coarse) {
+    :root, :root[data-theme] { --az-action: 40px; --az-action-icon: 21px; --az-play: 44px; }
+    :is(.layout-desktop,.layout-mobile,body:has(.layout-desktop,.layout-mobile)) :is(.MuiMenu-paper .MuiMenuItem-root,.actionSheet:not(.actionsheet-fullscreen) .actionSheetMenuItem) { min-height: 44px !important; }
+}
+
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .detailLogo { display: none !important; }
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(.itemBackdrop,#itemBackdrop) {
+    height: 0 !important; min-height: 0 !important; margin: 0 !important;
+    padding: 0 !important; overflow: hidden;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .detailRibbon {
+    background: transparent !important; box-shadow: none !important;
+    height: auto !important; min-height: 0 !important; margin-top: 0 !important;
+}
+
+@media (min-width: 850px) {
+    .layout-desktop #itemDetailPage .detailPageWrapperContainer {
+        --az-detail-x: clamp(20px, 2vw, 36px);
+        --az-detail-top: var(--az-detail-x);
+        --az-detail-gap: clamp(20px, 2vw, 34px);
+        position: relative !important;
+        display: block !important;
+        box-sizing: border-box !important;
+        width: 100% !important; max-width: none !important;
+        margin: 0 !important;
+        padding: var(--az-detail-top) var(--az-detail-x) 24px !important;
+        text-align: start !important;
+    }
+    .layout-desktop #itemDetailPage .detailPageWrapperContainer:has(.detailImageContainer:not(.hide):not(.hide-desktop) .card) {
+        padding-inline-start: calc(var(--az-detail-x) + var(--az-poster-width) + var(--az-detail-gap)) !important;
+        min-height: calc(var(--az-detail-top) + var(--az-poster-width) * 1.5 + 24px);
+    }
+    .layout-desktop #itemDetailPage .detailPageWrapperContainer :is(.detailPagePrimaryContainer,.detailRibbon,.infoWrapper,.detailPagePrimaryContent,.detailPageSecondaryContainer) {
+        position: static !important; inset: auto !important;
+        transform: none !important; translate: none !important;
+        width: 100% !important; min-width: 0 !important; max-width: none !important;
+        margin: 0 !important; padding: 0 !important;
+        height: auto !important; min-height: 0 !important; max-height: none !important;
+        box-sizing: border-box !important; text-align: start !important;
+    }
+    .layout-desktop #itemDetailPage .detailPageWrapperContainer :is(.detailPagePrimaryContainer,.detailRibbon,.infoWrapper):not(.hide):not([hidden]) {
+        display: block !important;
+    }
+    .layout-desktop #itemDetailPage .detailPageWrapperContainer .detailImageContainer:not(.hide):not(.hide-desktop):has(.card) {
+        position: absolute !important;
+        inset: auto !important;
+        inset-block-start: var(--az-detail-top) !important;
+        inset-inline-start: var(--az-detail-x) !important;
+        float: none !important; transform: none !important; translate: none !important;
+        width: var(--az-poster-width) !important; min-width: 0 !important; max-width: var(--az-poster-width) !important;
+        height: auto !important; min-height: 0 !important;
+        margin: 0 !important; padding: 0 !important;
+        box-sizing: border-box !important;
+    }
+    .layout-desktop #itemDetailPage .detailPageWrapperContainer .detailImageContainer .card {
+        position: static !important; inset: auto !important;
+        transform: none !important; translate: none !important; float: none !important;
+        width: 100% !important; min-width: 0 !important; max-width: 100% !important;
+        height: auto !important; min-height: 0 !important;
+        margin: 0 !important; padding: 0 !important;
+        box-sizing: border-box !important;
+    }
+    .layout-desktop #itemDetailPage .detailPageWrapperContainer .detailImageContainer :is(.cardBox,.cardScalable) {
+        width: 100% !important; min-width: 0 !important; max-width: 100% !important;
+        margin: 0 !important; border-radius: var(--az-radius); overflow: hidden;
+    }
+    .layout-desktop #itemDetailPage .detailPageWrapperContainer :is(.detailPagePrimaryContent,.detailPageSecondaryContainer) {
+        margin-top: 18px !important;
+    }
+
+    .layout-desktop #itemDetailPage .nameContainer:not(.hide):not([hidden]) {
+        display: flex !important; flex-direction: column !important; flex: none !important;
+        align-items: flex-start !important; justify-content: flex-start !important;
+        position: static !important; inset: auto !important; transform: none !important; translate: none !important;
+        float: none !important; width: 100% !important; min-width: 0 !important; max-width: 100% !important;
+        height: auto !important; min-height: max-content !important; max-height: none !important;
+        margin: 0 !important; padding: 0 !important; text-align: start !important;
+        gap: 5px !important; box-sizing: border-box !important;
+    }
+    .layout-desktop #itemDetailPage .nameContainer :is(.itemName,.parentName,.parentNameLast,.subtitle,.infoText):not(.hide):not(.originalTitle):not([hidden]) {
+        position: static !important; inset: auto !important; transform: none !important; translate: none !important;
+        float: none !important; flex: none !important; align-self: flex-start !important;
+        display: block !important; width: auto !important; height: auto !important; min-height: 0 !important; max-height: none !important;
+        margin: 0 !important; padding: 0 !important; max-width: 100% !important;
+        text-align: start !important; overflow-wrap: anywhere; white-space: normal !important;
+        line-height: 1.25 !important;
+    }
+    .layout-desktop #itemDetailPage .nameContainer :is(.itemName,.parentName,.parentNameLast,.subtitle) a {
+        position: static !important; inset: auto !important; transform: none !important; translate: none !important;
+        width: auto !important; height: auto !important; margin: 0 !important;
+    }
+    .layout-desktop #itemDetailPage .itemMiscInfo:not(.hide):not([hidden]) {
+        position: static !important; inset: auto !important; transform: none !important; translate: none !important;
+        float: none !important; width: auto !important; height: auto !important; min-height: 0 !important;
+        margin: 8px 0 0 !important; padding: 0 !important; justify-content: flex-start !important;
+        text-align: start !important;
+    }
+    .layout-desktop #itemDetailPage .mainDetailButtons:not(.hide):not([hidden]) {
+        display: flex !important; flex-direction: row !important; flex-wrap: wrap !important;
+        position: static !important; inset: auto !important; transform: none !important; translate: none !important; float: none !important;
+        width: 100% !important; height: auto !important; min-height: 0 !important; max-height: none !important;
+        flex: none !important; align-items: center !important; justify-content: flex-start !important;
+        gap: 8px !important; margin: 14px 0 0 !important; padding: 0 !important; box-sizing: border-box;
+    }
+}
+@media (max-width: 849px) {
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage .detailPagePrimaryContainer { margin-top: 0 !important; }
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage .detailRibbon { padding-top: 12px !important; }
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .nameContainer h1.itemName {
+    font-size: clamp(1.7rem, 2.2vw, 2.65rem); line-height: 1.25;
+    color: var(--az-text); font-weight: 650; letter-spacing: -.025em;
+}
+
+:is(.layout-desktop,.layout-mobile) :is(button[data-played="true"],button[data-isfavorite="true"],button.playstatebutton-played,button.ratingbutton-withrating,button.ratingbutton-isfavorite) {
+    color: var(--az-blue) !important;
+}
+:is(.layout-desktop,.layout-mobile) :is(button[data-played="true"],button[data-isfavorite="true"],button.playstatebutton-played,button.ratingbutton-withrating,button.ratingbutton-isfavorite) :is(.material-icons,.MuiSvgIcon-root,svg) {
+    color: inherit !important;
+}
+:is(.layout-desktop,.layout-mobile) :is(.playedIndicator,.countIndicator) {
+    background-color: var(--az-accent-dark) !important;
+    color: #fff;
+    border-radius: 6px !important;
+    box-sizing: border-box;
+}
+:is(.layout-desktop,.layout-mobile) :is(.listItemBodyText.secondary,.listItemMediaInfo,.cardText-secondary) {
+    color: var(--az-muted);
+}
+
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] {
+    --az-episode-pad: 10px;
+    --az-episode-action: 26px;
+    --az-episode-icon: 17px;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] .listItemBody {
+    padding: 8px var(--az-episode-pad) 0 !important;
+    color: var(--az-text);
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] .listItemBodyText:first-child:not(.secondary) {
+    color: var(--az-text) !important;
+    font-size: .9rem;
+    font-weight: 600;
+    line-height: 1.35 !important;
+    min-height: 2.7em;
+    overflow-wrap: anywhere;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] .listItemMediaInfo {
+    color: var(--az-muted) !important;
+    font-size: .8rem;
+    margin: 0;
+    align-items: center;
+    min-width: 0;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] .listViewUserDataButtons {
+    gap: 3px !important;
+    padding: 2px var(--az-episode-pad) 7px !important;
+    margin: 0 !important;
+    min-height: 0;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] .listViewUserDataButtons .listItemButton {
+    --az-action: var(--az-episode-action);
+    --az-action-icon: var(--az-episode-icon);
+}
+
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"]:has(.listViewUserDataButtons :is([data-played],button[is="emby-playstatebutton"])) .listItemIndicators .playedIndicator {
+    display: none !important;
+}
+@media (min-width: 650px) and (pointer: fine) {
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer):has(> .listItem[data-type="Episode"]):not(:has(> .listItem:not([data-type="Episode"]))) > .listItem[data-type="Episode"]:has(> .listItemBody > .listItemMediaInfo):has(> .listViewUserDataButtons),
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] > .listItem-content:has(> .listItemBody > .listItemMediaInfo):has(> .listViewUserDataButtons) {
+        display: grid !important;
+        grid-template-columns: minmax(0,1fr) minmax(0,max-content);
+        grid-template-rows: auto 1fr auto;
+        gap: 0;
+        align-content: start;
+        align-items: center !important;
+    }
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer):has(> .listItem[data-type="Episode"]):not(:has(> .listItem:not([data-type="Episode"]))) > .listItem[data-type="Episode"]:has(> .listItemBody > .listItemMediaInfo):has(> .listViewUserDataButtons) > .listItemBody,
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] > .listItem-content:has(> .listItemBody > .listItemMediaInfo):has(> .listViewUserDataButtons) > .listItemBody {
+        display: contents !important;
+    }
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] .listItemImage { grid-column: 1 / -1; grid-row: 1; }
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] .listItemBody > .listItemBodyText:not(.secondary):first-child {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        padding: 8px var(--az-episode-pad) 3px !important;
+        align-self: start;
+        box-sizing: content-box;
+    }
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] .listItemBody > .listItemMediaInfo {
+        grid-column: 1;
+        grid-row: 3;
+        padding: 0 0 7px var(--az-episode-pad) !important;
+        overflow: hidden;
+    }
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] .listViewUserDataButtons {
+        grid-column: 2;
+        grid-row: 3;
+        width: auto;
+        max-width: 100%;
+        justify-self: end;
+        flex-wrap: wrap;
+    }
+}
+@media (pointer: coarse) {
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] {
+        --az-episode-action: 36px;
+        --az-episode-icon: 20px;
+    }
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] .listViewUserDataButtons { flex-wrap: wrap; }
+}
+
+:is(.layout-desktop,.layout-mobile,body:has(.layout-desktop,.layout-mobile)) :is(
+    .paper-icon-button-light,.emby-button,.MuiButtonBase-root,.cardOverlayButton,
+    .listItemButton,.listItemImageButton,.detailButton,.actionSheetMenuItem,
+    .navMenuOption,.emby-tab-button,.emby-select,.MuiMenuItem-root,.MuiChip-root
+) {
+    transition: background-color var(--az-transition), color var(--az-transition),
+        border-color var(--az-transition), opacity var(--az-transition),
+        box-shadow var(--az-transition) !important;
+}
+:is(.layout-desktop,.layout-mobile) :is(.cardScalable,.cardOverlayContainer,.cardBox,.listItem[data-type="Episode"]) {
+    transition: background-color var(--az-transition), border-color var(--az-transition), opacity var(--az-transition), box-shadow var(--az-transition) !important;
+}
+:is(.layout-desktop,.layout-mobile) :is(.cardScalable,.cardBox,.cardOverlayContainer):hover {
+    scale: none !important;
+    transform: none !important;
+}
+:is(.layout-desktop,.layout-mobile) :is(.paper-icon-button-light,.MuiIconButton-root,.detailButton,.listItemButton,.cardOverlayButton):is(:hover,:focus-visible):not(:disabled):not(.Mui-disabled) {
+    color: var(--az-hover-text) !important;
+    background-color: var(--az-hover) !important;
+}
+:is(.layout-desktop,.layout-mobile) :is(.paper-icon-button-light,.MuiIconButton-root,.detailButton,.listItemButton,.cardOverlayButton,.listItemImageButton,.btnPlay,.btnResume) :is(.material-icons,.material-symbols-rounded,.MuiSvgIcon-root,.detailButton-icon,.cardOverlayButtonIcon,.listItemImageButton-icon) {
+    color: inherit !important;
+    transition: color var(--az-transition), opacity var(--az-transition) !important;
+}
+:is(.layout-desktop,.layout-mobile) :is(.paper-icon-button-light,.MuiIconButton-root,.detailButton,.listItemButton,.cardOverlayButton) :is(svg,.MuiSvgIcon-root) { fill: currentColor; }
+
+.layout-desktop .card:not(.personCard) button.cardOverlayButton:is(:hover,:focus-visible):not(:disabled),
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] .listViewUserDataButtons .listItemButton:is(:hover,:focus-visible):not(:disabled) {
+    background: var(--az-hover) !important; color: #fff !important;
+}
+:is(.layout-desktop,.layout-mobile) :is(.button-submit,.MuiButton-containedPrimary):not(.Mui-disabled) {
+    background-color: var(--az-accent-dark) !important; color: #fff !important;
+}
+:is(.layout-desktop,.layout-mobile) :is(.button-submit,.MuiButton-containedPrimary):is(:hover,:focus-visible):not(:disabled):not(.Mui-disabled) {
+    background-color: var(--az-primary-hover) !important; color: #fff !important;
+}
+:is(.layout-desktop,.layout-mobile) :is(button[data-played="true"],button[data-isfavorite="true"],button.playstatebutton-played,button.ratingbutton-withrating,button.ratingbutton-isfavorite):is(:hover,:focus-visible):not(:disabled) {
+    color: var(--az-hover-active-text) !important;
+}
+
+:is(.layout-desktop,.layout-mobile,body:has(.layout-desktop,.layout-mobile)) :is(.MuiMenu-paper .MuiMenuItem-root,.actionSheet:not(.actionsheet-fullscreen) .actionSheetMenuItem):is(:hover,:focus-visible,.Mui-focusVisible) {
+    background-color: var(--az-hover) !important; color: #fff !important;
+}
+:is(.layout-desktop,.layout-mobile,body:has(.layout-desktop,.layout-mobile)) :is(.MuiMenu-paper .MuiMenuItem-root,.actionSheetMenuItem):is(:hover,:focus-visible,.Mui-focusVisible) :is(.MuiListItemIcon-root,.actionsheetMenuItemIcon) { color: #fff !important; }
+:is(.layout-desktop,.layout-mobile) :is(.emby-select,.emby-input):hover:not(:disabled) { border-color: #53647b !important; }
+:is(.layout-desktop,.layout-mobile) :is(.paper-icon-button-light,.MuiButtonBase-root,.emby-button,.listItemButton,.cardOverlayButton):focus-visible:not(:disabled) { outline: 2px solid var(--az-blue-text); outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) {
+    :is(.layout-desktop,.layout-mobile,body:has(.layout-desktop,.layout-mobile)) :is(.paper-icon-button-light,.emby-button,.MuiButtonBase-root,.cardOverlayButton,.listItemButton,.listItemImageButton,.detailButton,.actionSheetMenuItem,.navMenuOption,.emby-tab-button,.emby-select,.MuiMenuItem-root,.MuiChip-root,.cardScalable,.cardOverlayContainer,.cardBox) { transition: none !important; }
+}
+
+:is(.layout-desktop,.layout-mobile) :is(.MuiButton-root,.emby-button):not(.button-delete,.MuiButton-colorError,.button-submit,.MuiButton-containedPrimary,.btnPlay,.btnResume,[data-action="play"],[data-action="resume"],.cardOverlayButton,.listItemButton,.listItemImageButton,.detailButton,.paper-icon-button-light,.navMenuOption,.emby-tab-button):is(:hover,:focus-visible):not(:disabled):not(.Mui-disabled) {
+    color: #fff !important;
+    background-color: var(--az-hover) !important;
+}
+
+:is(.layout-desktop,.layout-mobile) .card:is(:hover,:focus-within) :is(.cardScalable,.cardOverlayContainer,.cardBox) {
+    transform: none !important; scale: none !important;
+}
+:is(.layout-desktop,.layout-mobile) :is(.mainDetailButtons .detailButton,.listViewUserDataButtons .listItemButton,.cardOverlayButton:not(.cardOverlayButton-centered,.cardOverlayFab-primary,[data-action="play"],[data-action="resume"])):is(:hover,:active) {
+    transform: none !important; scale: none !important;
+}
+:is(.layout-desktop,.layout-mobile) :is(.navMenuOption,.emby-tab-button,.MuiTab-root):is(:hover,:focus-visible):not(:disabled):not(.Mui-disabled) {
+    background-color: var(--az-hover) !important;
+    color: var(--az-hover-text) !important;
+}
+:is(.layout-desktop,.layout-mobile) :is(.MuiButtonBase-root,.MuiIconButton-root) .MuiTouchRipple-root { display: none; }
+@media (max-width: 849px) {
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage .detailPageWrapperContainer {
+        box-sizing: border-box;
+        padding-top: var(--az-detail-top) !important;
+    }
+}
+
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .mainDetailButtons > button {
+    --az-detail-button-size: 40px;
+    box-sizing: border-box !important;
+    display: inline-flex;
+    align-items: center !important; justify-content: center !important;
+    min-width: var(--az-detail-button-size) !important;
+    min-height: var(--az-detail-button-size) !important;
+    height: auto !important; margin: 0 !important; padding: 8px 10px !important;
+    border: 0 !important; border-radius: 8px !important;
+    box-shadow: none !important; background-image: none !important;
+    background-color: transparent !important; color: #f0f1f3 !important;
+    transition: background-color var(--az-transition), color var(--az-transition) !important;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .mainDetailButtons > button.hide,
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .mainDetailButtons > button[hidden] { display: none !important; }
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .mainDetailButtons > button :is(.detailButton-icon,.material-icons,.material-symbols-rounded,.MuiSvgIcon-root) {
+    font-size: 22px !important; line-height: 1 !important; padding: 0 !important;
+    color: inherit !important; opacity: 1 !important;
+    transition: color var(--az-transition) !important;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .mainDetailButtons > button .detailButton-content { gap: 6px; }
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .mainDetailButtons > button:is(:hover,:focus-visible):not(:disabled) {
+    background-color: var(--az-hover) !important; color: #fff !important;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .mainDetailButtons > button:is([data-played="true"],[data-isfavorite="true"],.playstatebutton-played,.ratingbutton-withrating,.ratingbutton-isfavorite) {
+    color: var(--az-blue) !important;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .mainDetailButtons > button:is([data-played="true"],[data-isfavorite="true"],.playstatebutton-played,.ratingbutton-withrating,.ratingbutton-isfavorite):is(:hover,:focus-visible):not(:disabled) {
+    color: var(--az-hover-active-text) !important;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .mainDetailButtons > :is(.btnPlay,.btnResume,[data-action="play"],[data-action="resume"]) {
+    background-color: var(--az-play-bg) !important; color: #fff !important; padding-inline: 14px !important;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .mainDetailButtons > :is(.btnPlay,.btnResume,[data-action="play"],[data-action="resume"]):is(:hover,:focus-visible):not(:disabled) {
+    background-color: var(--az-play-hover) !important; color: #fff !important;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .mainDetailButtons > :is(.btnPlay,.btnResume,[data-action="play"],[data-action="resume"]) :is(.detailButton-icon,.material-icons,.material-symbols-rounded,.MuiSvgIcon-root,.detailButton-text) {
+    color: #fff !important; opacity: 1 !important;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .mainDetailButtons > button::after { background-color: transparent !important; }
+@media (prefers-reduced-motion: reduce) {
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage .mainDetailButtons > button,
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage .mainDetailButtons > button * { transition: none !important; }
+}
+
+:is(.layout-desktop,.layout-mobile,body:has(.layout-desktop,.layout-mobile)) :is(
+    .paper-icon-button-light,.emby-button,.MuiButton-root,.MuiButtonBase-root,
+    .MuiIconButton-root,.MuiListItemButton-root,.MuiMenuItem-root,.MuiTab-root,
+    .cardOverlayButton,.cardOverlayFab-primary,.listItemButton,.listItemImageButton,
+    .detailButton,.btnPlay,.btnResume,.actionSheetMenuItem,.navMenuOption,
+    .emby-tab-button,.emby-select,.emby-input,.MuiChip-root,.headerButton
+) {
+    transition: background-color var(--az-transition), color var(--az-transition),
+        border-color var(--az-transition), opacity var(--az-transition),
+        box-shadow var(--az-transition), fill var(--az-transition) !important;
+}
+
+:is(.layout-desktop,.layout-mobile,body:has(.layout-desktop,.layout-mobile)) :is(
+    .paper-icon-button-light,.MuiIconButton-root,.MuiListItemButton-root,
+    .MuiMenuItem-root,.MuiTab-root,.detailButton,.listItemButton,
+    .cardOverlayButton,.headerButton,.navMenuOption,.emby-tab-button,
+    .actionSheetMenuItem,.MuiChip-root
+):not(.cardOverlayButton-centered,.cardOverlayFab-primary,.listItemImageButton,
+    .btnPlay,.btnResume,[data-action="play"],[data-action="resume"],
+    .MuiButton-containedPrimary,.button-submit,.button-delete,.MuiButton-colorError
+):is(:hover,:focus-visible,.Mui-focusVisible):not(:disabled,.Mui-disabled,[aria-disabled="true"]) {
+    background-color: var(--az-hover) !important;
+    color: var(--az-hover-text) !important;
+}
+
+:is(.layout-desktop,.layout-mobile) :is(
+    button[data-played="true"],button[data-isfavorite="true"],
+    button.playstatebutton-played,button.ratingbutton-withrating,button.ratingbutton-isfavorite
+):is(:hover,:focus-visible):not(:disabled,.Mui-disabled,[aria-disabled="true"]) {
+    color: var(--az-hover-active-text) !important;
+}
+
+.layout-desktop .card:not(.personCard) .cardScalable button.cardOverlayButton:not(
+    .cardOverlayButton-centered,.cardOverlayFab-primary,[data-action="play"],[data-action="resume"]
+):is(:hover,:focus-visible):not(:disabled,.Mui-disabled,[aria-disabled="true"]) {
+    background-color: var(--az-hover) !important;
+}
+.layout-desktop .card:not(.personCard) .cardScalable button.cardOverlayButton:is(
+    [data-played="true"],[data-isfavorite="true"],.playstatebutton-played,
+    .ratingbutton-withrating,.ratingbutton-isfavorite
+):is(:hover,:focus-visible):not(:disabled,.Mui-disabled,[aria-disabled="true"]) {
+    color: var(--az-hover-active-text) !important;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] .listViewUserDataButtons .listItemButton:is(
+    [data-played="true"],[data-isfavorite="true"],.playstatebutton-played,.ratingbutton-withrating,.ratingbutton-isfavorite
+):is(:hover,:focus-visible):not(:disabled,.Mui-disabled,[aria-disabled="true"]) {
+    color: var(--az-hover-active-text) !important;
+}
+
+:is(.layout-desktop,.layout-mobile) .card:not(.personCard) .cardScalable button:is(
+    .cardOverlayButton-centered,.cardOverlayFab-primary,.cardOverlayButton[data-action="play"],.cardOverlayButton[data-action="resume"]
+),
+.layout-desktop .card:not(.personCard) .cardScalable :is(div,span).cardOverlayButton-br > button.cardOverlayButton:is([data-action="play"],[data-action="resume"]),
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] .listItemImageButton,
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .mainDetailButtons > :is(.btnPlay,.btnResume,[data-action="play"],[data-action="resume"]) {
+    background-color: var(--az-play-bg) !important;
+    background-image: none !important;
+    color: #fff !important;
+    border-radius: var(--az-radius) !important;
+    transition: background-color var(--az-transition), color var(--az-transition), opacity var(--az-transition) !important;
+}
+:is(.layout-desktop,.layout-mobile) .card:not(.personCard) .cardScalable button:is(
+    .cardOverlayButton-centered,.cardOverlayFab-primary,.cardOverlayButton[data-action="play"],.cardOverlayButton[data-action="resume"]
+):is(:hover,:focus-visible):not(:disabled,.Mui-disabled,[aria-disabled="true"]),
+.layout-desktop .card:not(.personCard) .cardScalable :is(div,span).cardOverlayButton-br > button.cardOverlayButton:is([data-action="play"],[data-action="resume"]):is(:hover,:focus-visible):not(:disabled,.Mui-disabled,[aria-disabled="true"]),
+:is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] .listItemImageButton:is(:hover,:focus-visible):not(:disabled,.Mui-disabled,[aria-disabled="true"]),
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .mainDetailButtons > :is(.btnPlay,.btnResume,[data-action="play"],[data-action="resume"]):is(:hover,:focus-visible):not(:disabled,.Mui-disabled,[aria-disabled="true"]) {
+    background-color: var(--az-play-hover) !important;
+    color: #fff !important;
+}
+:is(.layout-desktop,.layout-mobile) :is(.cardOverlayButton-centered,.cardOverlayFab-primary,.cardOverlayButton[data-action="play"],.cardOverlayButton[data-action="resume"],.listItemImageButton,.mainDetailButtons .btnPlay,.mainDetailButtons .btnResume,.mainDetailButtons [data-action="play"],.mainDetailButtons [data-action="resume"]) :is(.material-icons,.material-symbols-rounded,.MuiSvgIcon-root,.cardOverlayButtonIcon,.listItemImageButton-icon,.detailButton-icon,.detailButton-text,svg) {
+    color: #fff !important;
+    opacity: 1 !important;
+    transition: color var(--az-transition), opacity var(--az-transition), fill var(--az-transition) !important;
+}
+
+.layout-desktop .card:not(.personCard) .cardScalable button:is(.cardOverlayButton-centered,.cardOverlayFab-primary,.cardOverlayButton[data-action="play"],.cardOverlayButton[data-action="resume"]) {
+    transform: translate(-50%, -50%) !important;
+    scale: none !important;
+    translate: none !important;
+    rotate: none !important;
+}
+
+:is(.layout-desktop,.layout-mobile) .card :is(.cardScalable,.cardOverlayContainer,.cardBox),
+:is(.layout-desktop,.layout-mobile) :is(.mainDetailButtons .detailButton,.listViewUserDataButtons .listItemButton,.listItemImageButton,.cardOverlayButton:not(.cardOverlayButton-centered,.cardOverlayFab-primary,[data-action="play"],[data-action="resume"])) {
+    transform: none !important;
+    scale: none !important;
+    translate: none !important;
+    rotate: none !important;
+}
+
+:is(.layout-desktop,.layout-mobile) :is(.cardOverlayButton,.cardOverlayFab-primary,.listItemImageButton,.mainDetailButtons .detailButton,.listViewUserDataButtons .listItemButton,.paper-icon-button-light)::after {
+    background-color: transparent !important;
+}
+:is(.layout-desktop,.layout-mobile) :is(.MuiButtonBase-root,.MuiIconButton-root) .MuiTouchRipple-root { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+    :is(.layout-desktop,.layout-mobile,body:has(.layout-desktop,.layout-mobile)) :is(.paper-icon-button-light,.emby-button,.MuiButtonBase-root,.cardOverlayButton,.cardOverlayFab-primary,.listItemButton,.listItemImageButton,.detailButton,.btnPlay,.btnResume,.actionSheetMenuItem,.navMenuOption,.emby-tab-button,.emby-select,.emby-input,.MuiMenuItem-root,.MuiChip-root,.cardScalable,.cardOverlayContainer,.cardBox,.headerButton),
+    :is(.layout-desktop,.layout-mobile) .card:not(.personCard) .cardScalable button:is(.cardOverlayButton-centered,.cardOverlayFab-primary,.cardOverlayButton[data-action="play"],.cardOverlayButton[data-action="resume"]),
+    .layout-desktop .card:not(.personCard) .cardScalable :is(div,span).cardOverlayButton-br > button.cardOverlayButton:is([data-action="play"],[data-action="resume"]),
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage :is(#childrenContent,.childrenItemsContainer,#listChildrenCollapsible .itemsContainer) > .listItem[data-type="Episode"] .listItemImageButton,
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage .mainDetailButtons > :is(.btnPlay,.btnResume,[data-action="play"],[data-action="resume"]),
+    :is(.layout-desktop,.layout-mobile) :is(.cardOverlayButton,.cardOverlayFab-primary,.listItemImageButton,.mainDetailButtons .detailButton,.listViewUserDataButtons .listItemButton) * { transition: none !important; }
+}
+
+.layout-desktop .card:not(.personCard) .cardScalable :is(div,span).cardOverlayButton-br > button.cardOverlayButton:is([data-played="true"],[data-isfavorite="true"],.playstatebutton-played,.ratingbutton-withrating,.ratingbutton-isfavorite):is(:hover,:focus-visible):not(:disabled,.Mui-disabled,[aria-disabled="true"]) {
+    color: var(--az-hover-active-text) !important;
+}
+
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections select.emby-select {
+    color-scheme: dark;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections select.emby-select:not(:disabled) {
+    cursor: pointer !important;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections select.emby-select:disabled {
+    cursor: default !important;
+}
+
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections select.emby-select > option {
+    background: transparent !important;
+    color: inherit !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+}
+@supports selector(select:open) {
+
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections select.emby-select:not(:disabled):open {
+        background: var(--az-panel) !important;
+        color: var(--az-text) !important;
+        border-color: var(--az-blue) !important;
+        transition: none !important;
+    }
+}
+
+@supports (appearance: base-select) and selector(::picker(select)) {
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections select.emby-select:not([multiple]) {
+        appearance: base-select !important;
+        align-items: center;
+    }
+
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections select.emby-select::picker-icon {
+        display: none !important;
+    }
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections select.emby-select::picker(select) {
+        appearance: base-select !important;
+        cursor: pointer !important;
+        box-sizing: border-box;
+        inline-size: anchor-size(width);
+        min-inline-size: 0;
+        max-inline-size: min(calc(100vw - 24px), var(--az-track-width));
+        max-block-size: min(320px, 50vh);
+        margin-block: 8px;
+        padding: 5px;
+        background: var(--az-panel);
+        color: var(--az-text);
+        border: 1px solid var(--az-line);
+        border-radius: var(--az-menu-radius);
+        box-shadow: 0 8px 24px #0006;
+        overflow: auto;
+        overscroll-behavior: contain;
+        transition: none;
+    }
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections select.emby-select > option {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 34px;
+        padding: 8px 10px;
+        margin: 0;
+        border-radius: 6px !important;
+        background: transparent !important;
+        color: var(--az-text) !important;
+        font: inherit;
+        line-height: 1.35;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        transition: background-color var(--az-transition), color var(--az-transition) !important;
+    }
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections select.emby-select > option:checked {
+        background: var(--az-active-bg) !important;
+        color: var(--az-blue-text) !important;
+    }
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections select.emby-select > option:not(:disabled):is(:hover,:focus-visible) {
+        background: var(--az-hover) !important;
+        color: var(--az-hover-text) !important;
+    }
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections select.emby-select > option::checkmark {
+        order: 1;
+        color: var(--az-blue-text);
+        flex-shrink: 0;
+    }
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections select.emby-select > option:disabled {
+        cursor: default !important;
+        opacity: .5;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        :is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections select.emby-select > option { transition: none !important; }
+    }
+}
+
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections select.emby-select option:not(:disabled),
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections select.emby-select option:not(:disabled) * {
+    cursor: pointer !important;
+}
+:is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections select.emby-select option:disabled {
+    cursor: default !important;
+}
+@supports (appearance: base-select) and selector(::picker(select)) {
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections select.emby-select:not(:disabled)::picker(select) {
+        cursor: pointer !important;
+    }
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections select.emby-select option:not(:disabled):is(:hover,:focus,:active,:checked),
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections select.emby-select option:not(:disabled):is(:hover,:focus,:active,:checked) * {
+        cursor: pointer !important;
+    }
+    :is(.layout-desktop,.layout-mobile) #itemDetailPage .trackSelections select.emby-select option:not(:disabled)::checkmark {
+        cursor: pointer !important;
+    }
+}
+
+:is(.layout-desktop,.layout-mobile) .personCard :is(.cardScalable,.cardContent,.cardImageContainer,.cardPadder,.cardOverlayContainer) {
+    border-radius: var(--az-radius) !important;
+}
+:is(.layout-desktop,.layout-mobile) .personCard .cardScalable {
+    overflow: hidden !important;
+    position: relative;
+}
+:is(.layout-desktop,.layout-mobile) .personCard .cardOverlayContainer {
+    position: absolute !important;
+    inset: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    height: auto !important;
+}
+:is(.layout-desktop,.layout-mobile) .personCard button.cardOverlayButton-br,
+:is(.layout-desktop,.layout-mobile) .personCard .cardScalable :is(div,span).cardOverlayButton-br > button.cardOverlayButton,
+:is(.layout-desktop,.layout-mobile) .personCard button.cardOverlayButton[data-action="menu"] {
+    box-sizing: border-box !important;
+    width: var(--az-action) !important;
+    height: var(--az-action) !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 6px !important;
+    background: var(--az-panel) !important;
+    color: #fff !important;
+    box-shadow: none !important;
+}
+
+:is(.layout-desktop,.layout-mobile) .personCard .cardScalable :is(div,span).cardOverlayButton-br {
+    position: absolute !important;
+    inset: auto 8px 8px auto !important;
+    width: var(--az-action) !important;
+    height: var(--az-action) !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transform: none !important;
+    translate: none !important;
+}
+:is(.layout-desktop,.layout-mobile) .personCard .cardScalable button:is(.cardOverlayButton-br,.cardOverlayButton[data-action="menu"]) {
+    position: absolute !important;
+    inset: auto 8px 8px auto !important;
+    transform: none !important;
+    translate: none !important;
+}
+:is(.layout-desktop,.layout-mobile) .personCard .cardScalable :is(div,span).cardOverlayButton-br > button.cardOverlayButton {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    translate: none !important;
+    flex: none !important;
+}
+:is(.layout-desktop,.layout-mobile) .personCard .cardScalable button.cardOverlayButton {
+    display: inline-flex;
+    align-items: center !important;
+    justify-content: center !important;
+}
+:is(.layout-desktop,.layout-mobile) .personCard :is(button.cardOverlayButton-br,.cardScalable :is(div,span).cardOverlayButton-br > button.cardOverlayButton,.cardOverlayButton[data-action="menu"]):is(:hover,:focus-visible):not(:disabled,.Mui-disabled,[aria-disabled="true"]) {
+    background: var(--az-hover) !important;
+    color: #fff !important;
+}
+:is(.layout-desktop,.layout-mobile) .personCard :is(button.cardOverlayButton-br,.cardScalable :is(div,span).cardOverlayButton-br > button.cardOverlayButton,.cardOverlayButton[data-action="menu"]) :is(.material-icons,.material-symbols-rounded,.MuiSvgIcon-root,.cardOverlayButtonIcon,svg) {
+    width: var(--az-action-icon) !important;
+    height: var(--az-action-icon) !important;
+    font-size: var(--az-action-icon) !important;
+    color: inherit !important;
+}
+
+@media (min-width: 900px) {
+    :is(.layout-desktop,body:has(.layout-desktop)) header.MuiAppBar-root > .MuiToolbar-root:first-child:not(.dashboard-appBar) {
+        box-sizing: border-box !important;
+        padding-inline: var(--az-nav-inset) !important;
+        padding-block: 6px !important;
+        min-height: calc(var(--az-nav-control) + 12px) !important;
+        align-items: center !important;
+        column-gap: var(--az-nav-gap) !important;
+        row-gap: var(--az-nav-gap) !important;
+    }
+
+    :is(.layout-desktop,body:has(.layout-desktop)) header.MuiAppBar-root > .MuiToolbar-root:first-child:not(.dashboard-appBar) > .MuiBox-root:has(> :is(.MuiButtonBase-root, .MuiButton-root, a)) {
+        align-items: center !important;
+        column-gap: var(--az-nav-gap) !important;
+    }
+    :is(.layout-desktop,body:has(.layout-desktop)) header.MuiAppBar-root > .MuiToolbar-root:first-child:not(.dashboard-appBar) :is(.MuiTabs-list,.MuiTabs-flexContainer,.MuiButtonGroup-root) {
+        align-items: center !important;
+        gap: var(--az-nav-gap) !important;
+    }
+    :is(.layout-desktop,body:has(.layout-desktop)) header.MuiAppBar-root > .MuiToolbar-root:first-child:not(.dashboard-appBar) .MuiTabs-root {
+        min-height: var(--az-nav-control) !important;
+    }
+
+    :is(.layout-desktop,body:has(.layout-desktop)) header.MuiAppBar-root > .MuiToolbar-root:first-child:not(.dashboard-appBar) :is(a.MuiButtonBase-root,button.MuiButtonBase-root):not(.MuiTabs-scrollButtons,.Mui-disabled,[aria-disabled="true"]) {
+        box-sizing: border-box !important;
+        min-height: var(--az-nav-control) !important;
+        height: var(--az-nav-control) !important;
+        max-height: var(--az-nav-control) !important;
+        min-width: 0 !important;
+        padding: 0 var(--az-nav-padding) !important;
+        margin: 0 !important;
+        gap: 7px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border-radius: var(--az-radius) !important;
+        text-transform: none !important;
+        white-space: nowrap;
+        line-height: 1.2 !important;
+        box-shadow: none !important;
+        cursor: pointer;
+        transition: background-color var(--az-transition), color var(--az-transition), border-color var(--az-transition) !important;
+    }
+    :is(.layout-desktop,body:has(.layout-desktop)) header.MuiAppBar-root > .MuiToolbar-root:first-child:not(.dashboard-appBar) :is(a,button).MuiIconButton-root {
+        width: var(--az-nav-control) !important;
+        min-width: var(--az-nav-control) !important;
+        flex-shrink: 0;
+        padding: 0 !important;
+    }
+    :is(.layout-desktop,body:has(.layout-desktop)) header.MuiAppBar-root > .MuiToolbar-root:first-child:not(.dashboard-appBar) :is(.MuiButton-startIcon,.MuiButton-endIcon) {
+        margin: 0 !important;
+    }
+    :is(.layout-desktop,body:has(.layout-desktop)) header.MuiAppBar-root > .MuiToolbar-root:first-child:not(.dashboard-appBar) :is(a,button).MuiButtonBase-root .MuiSvgIcon-root {
+        font-size: var(--az-nav-icon) !important;
+        width: var(--az-nav-icon) !important;
+        height: var(--az-nav-icon) !important;
+        flex-shrink: 0;
+    }
+
+    :is(.layout-desktop,body:has(.layout-desktop)) header.MuiAppBar-root > .MuiToolbar-root:first-child:not(.dashboard-appBar) .MuiIconButton-root:has(.MuiAvatar-root) {
+        width: var(--az-nav-control) !important;
+        min-width: var(--az-nav-control) !important;
+        padding: 0 !important;
+    }
+    :is(.layout-desktop,body:has(.layout-desktop)) header.MuiAppBar-root > .MuiToolbar-root:first-child:not(.dashboard-appBar) .MuiIconButton-root .MuiAvatar-root {
+        width: var(--az-nav-avatar) !important;
+        height: var(--az-nav-avatar) !important;
+        flex: 0 0 var(--az-nav-avatar);
+    }
+    :is(.layout-desktop,body:has(.layout-desktop)) header.MuiAppBar-root > .MuiToolbar-root:first-child:not(.dashboard-appBar) :is(a,button).MuiButtonBase-root:is(:hover,:focus-visible,.Mui-focusVisible):not(:disabled,.Mui-disabled,[aria-disabled="true"]) {
+        background-color: var(--az-hover) !important;
+        color: var(--az-hover-text) !important;
+        transform: none !important;
+        scale: none !important;
+        translate: none !important;
+    }
+    :is(.layout-desktop,body:has(.layout-desktop)) header.MuiAppBar-root > .MuiToolbar-root:first-child:not(.dashboard-appBar) :is(a,button).MuiButtonBase-root:is(.Mui-selected,[aria-current="page"]):is(:hover,:focus-visible) {
+        color: var(--az-hover-active-text) !important;
+    }
+}
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) {
+    :is(.layout-desktop,body:has(.layout-desktop)) header.MuiAppBar-root > .MuiToolbar-root:first-child:not(.dashboard-appBar) :is(a,button).MuiButtonBase-root { transition: none !important; }
+}
